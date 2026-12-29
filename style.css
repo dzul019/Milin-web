@@ -483,6 +483,12 @@ button {
     gap: 12px;
 }
 
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .avatar {
     width: 72px;
     height: 72px;
@@ -662,6 +668,35 @@ html.is-ready .rise {
     transform: translate3d(2px, -2px, 0);
 }
 
+@media (max-width: 759px) {
+    .page {
+        height: 100dvh;
+        min-height: 100dvh;
+        padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+        justify-content: initial;
+        overflow-y: auto;
+    }
+
+    .stage {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .stage > .grid:not(.skeleton) {
+        width: 100%;
+        height: 100%;
+        grid-template-rows: minmax(0, 2.1fr) minmax(0, 0.7fr) minmax(0, 1.35fr) minmax(0, 0.7fr);
+    }
+
+    .t-hero,
+    .t-wide,
+    .t-square,
+    .t-strip {
+        min-height: 0;
+    }
+}
+
 @media (max-width: 420px) {
     :root {
         --r-card: 22px;
@@ -679,6 +714,47 @@ html.is-ready .rise {
     .avatar {
         width: 64px;
         height: 64px;
+    }
+}
+
+@media (max-width: 759px) and (max-height: 620px) {
+    :root {
+        --pad: 10px;
+        --gap: 8px;
+    }
+
+    .page {
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+}
+
+@media (max-width: 759px) and (max-height: 540px) {
+    .page {
+        height: auto;
+        min-height: 100dvh;
+    }
+
+    .stage {
+        flex: none;
+    }
+
+    .stage > .grid:not(.skeleton) {
+        height: auto;
+        grid-template-rows: none;
+    }
+
+    .t-hero {
+        min-height: var(--h-hero);
+    }
+
+    .t-wide,
+    .t-strip {
+        min-height: var(--h-wide);
+    }
+
+    .t-square {
+        min-height: var(--h-square);
     }
 }
 
